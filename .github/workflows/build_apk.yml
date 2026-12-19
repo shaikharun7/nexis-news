@@ -1,0 +1,62 @@
+name: Build Nexis News Android APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "mobile/nexis_news_app/**"
+      - ".github/workflows/build_apk.yml"
+  pull_request:
+    paths:
+      - "mobile/nexis_news_app/**"
+      - ".github/workflows/build_apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Analyze, Test & Build Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.3"
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: mobile/nexis_news_app
+        run: flutter pub get
+
+      - name: Run Flutter static analyzer
+        working-directory: mobile/nexis_news_app
+        run: flutter analyze
+
+      - name: Run Flutter unit and widget tests
+        working-directory: mobile/nexis_news_app
+        run: flutter test --reporter expanded
+
+      - name: Build Android Release APK
+        working-directory: mobile/nexis_news_app
+        run: >
+          flutter build apk --release
+          --dart-define=NEXIS_EDGE_URL=${{ vars.NEXIS_EDGE_URL || 'https://nexis-edge.nexis-edge-worker.workers.dev' }}
+
+      - name: Upload app-release.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexis-news-app-release-apk
+          path: mobile/nexis_news_app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14

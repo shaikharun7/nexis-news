@@ -1,0 +1,62 @@
+name: Build Nexis News Expo Android APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "mobile/nexis_expo_app/**"
+      - ".github/workflows/build_expo_apk.yml"
+  pull_request:
+    paths:
+      - "mobile/nexis_expo_app/**"
+      - ".github/workflows/build_expo_apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build-expo-android-apk:
+    name: Typecheck, Test & Build Expo Android Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: mobile/nexis_expo_app/package-lock.json
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Install dependencies
+        working-directory: mobile/nexis_expo_app
+        run: npm ci
+
+      - name: Run TypeScript typecheck
+        working-directory: mobile/nexis_expo_app
+        run: npx tsc --noEmit
+
+      - name: Run Nexis domain unit tests
+        working-directory: mobile/nexis_expo_app
+        run: npm test
+
+      - name: Generate native Android project
+        working-directory: mobile/nexis_expo_app
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build Android Release APK
+        working-directory: mobile/nexis_expo_app/android
+        run: ./gradlew assembleRelease
+
+      - name: Upload Nexis News Expo APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexis-news-expo-apk
+          path: mobile/nexis_expo_app/android/app/build/outputs/apk/release/app-release.apk

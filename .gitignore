@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+workers/*/node_modules/
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Environment & Secrets (NEVER commit .env.local or key files)
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+.dev.vars
+workers/*/.dev.vars
+*.pem
+.vercel/
+.wrangler/
+**/.wrangler/
+
+# Mobile (Expo / ExpoKit / Flutter)
+mobile/**/build/
+mobile/**/.dart_tool/
+mobile/**/.flutter-plugins*
+mobile/nexis_expo_app/.expo/
+mobile/nexis_expo_app/dist/
+mobile/nexis_expo_app/web-build/
+mobile/nexis_expo_app/android/
+mobile/nexis_expo_app/ios/
+*.tsbuildinfo
+*.apk
+*.aab
+*.jks
+*.keystore
+!**/debug.keystore
+
+# Logs
+npm-debug.log*
+*.log

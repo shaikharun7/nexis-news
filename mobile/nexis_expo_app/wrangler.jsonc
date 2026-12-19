@@ -1,0 +1,10 @@
+{
+  "$schema": "../../workers/nexis-edge/node_modules/wrangler/config-schema.json",
+  "name": "nexis-expo-app",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

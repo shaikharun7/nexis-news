@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nexis-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "upload_source_maps": true,
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "placement": {
+    "mode": "smart"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    },
+    "issues": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "CACHE_TTL_SECONDS": "120",
+    "AI_GATEWAY_URL": "https://ai-gateway.vercel.sh/v1",
+    "EMBEDDING_MODEL": "openai/text-embedding-3-small",
+    "ALLOWED_ORIGINS": "https://nexisnews.vercel.app,https://nexis-news-mobile.pages.dev,http://localhost:3000,http://localhost:8090"
+  },
+  // Secrets to configure via `npx wrangler secret put <NAME>`:
+  // - SUPABASE_URL
+  // - SUPABASE_SERVICE_ROLE_KEY
+  // - CACHE_PURGE_SECRET
+  // - NEWSDATA_API_KEY
+  // - GNEWS_API_KEY
+  // - APIFY_API_KEY
+  // - APIFY_ACTOR_ID
+  // - SERPAPI_API_KEY (optional)
+  // Never store secret values in wrangler.jsonc or source code.
+}

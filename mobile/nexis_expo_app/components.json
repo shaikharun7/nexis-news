@@ -1,0 +1,130 @@
+{
+  "$schema": "https://expokit.in/schema.json",
+  "aliases": {
+    "components": "@/components",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "paths": {
+    "components": "src/components",
+    "lib": "src/lib",
+    "hooks": "src/hooks",
+    "app": "src/app"
+  },
+  "installed": {
+    "kit": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "card": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "badge": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "chip-group": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "segmented-control": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "search-bar": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "bottom-sheet": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "tilt-card": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "text-animation": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "timeline": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "skeleton": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "list-item": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "button": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "switch": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "toast": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "liquidglass-tab": {
+      "version": "0.6.0"
+    },
+    "bottom-nav": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "grain": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "drawer": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    },
+    "tabs": {
+      "version": "0.6.0",
+      "kitVersion": 6
+    }
+  },
+  "files": {
+    "src/lib/kit.tsx": "39c42ff0b7039fe9aba81f9bf230df81f26a9ec2eb2287337625adc71561a334",
+    "src/components/ui/card.tsx": "fc6aff7a23126045370d0690410ce81b44580115369d521fa8ce4221e76b7a5c",
+    "src/components/ui/badge.tsx": "bd10aabc13b7e533d2fb93570ca7e1d9507565243e8acc5ed1c133ec78f3ee5e",
+    "src/components/ui/chip-group.tsx": "050951812167709a2ea47de67fbd9c78b068e77f8d00435cccef5c6a021edb23",
+    "src/components/ui/segmented-control.tsx": "4d344529dab4471c356f1c08aaa1ebe163466488da649a25df988bfa40d1a0e3",
+    "src/components/ui/search-bar.tsx": "2a5411c36721a99f3119339457fbb0a69f38520c8d151ad625a2115505546b59",
+    "src/components/ui/bottom-sheet.tsx": "4ac08d61643132e49e0bae67fde36111fce8b677f3a5672e43b5e00c8ec7c168",
+    "src/components/ui/tilt-card.tsx": "c90002ceaee18525f601b2d2f21a71aa3f4be76a48097d46410ab725ab661848",
+    "src/components/ui/text-animation.tsx": "1898f28375da4a8d7b6653eab99b44b47250ff4577c32d4503fbf602b9427002",
+    "src/components/ui/avatar.tsx": "c40fec6adc288de9adf94895f0d1f145ef9316e0ebfad07157dda2655d0248d4",
+    "src/components/ui/timeline.tsx": "3be4155b2e31ee25664cbcff3bce04fa20c0fa81867dd457b9762276f0544132",
+    "src/components/ui/skeleton.tsx": "a6b5ef43ab79bde7fcf1f3ba3c447c9c5e94de068dd2481589ddaa96eaf83bf5",
+    "src/components/ui/list-item.tsx": "0425ddc03ae15ae2e54dc6f790daa873480765be7f972cf22a7c41341c110f70",
+    "src/components/ui/button.tsx": "4204f7b3170647799564eb508fa218156b15d7451309b261658577754d38e7cd",
+    "src/components/ui/switch.tsx": "88611ae4d875f75d60d8d7decb18bff8d14f14f99f6f8441d131d5be09cb4480",
+    "src/components/ui/toast.tsx": "c322203c0c51bd501eadce5d0cb717278a8e739e2fe0e3a6b6d2bb64ba064f15",
+    "src/app/(tabs)/alerts.tsx": "44b4f23f2e6f0d78d9e3620d15ef109f7562a8b7d490424e538bc41dffb0ffe3",
+    "src/app/(tabs)/explore.tsx": "42cf49b694d4816aa09b88250b6f830729ed9edc700aa210449c34d0044c04d9",
+    "src/app/(tabs)/index.tsx": "5ac879fbc920eefe350dfb116a0db1a212b5ee3bddaf8d21a4da0c9253f5a397",
+    "src/app/(tabs)/profile.tsx": "b7925d4fb382323e8487daa5310e6b842b1c0a0c2d108eb45faa389a2e030943",
+    "src/app/(tabs)/_layout.tsx": "5a3c9b3974cdfbf64f180be1ce3a71598053186690640dc1c21888e968a79ce6",
+    "src/app/_layout.tsx": "d82892045570c5692629f6fb08f4f126bc054d674ded7d4428bc5589fa6e5999",
+    "src/components/GlassTabBar.tsx": "9637dbeae769f3dc783c09705c376725fee34e6afa7481d931908ea256f3ecce",
+    "src/components/LiquidGlassTabs.tsx": "74c5ed8ae4967385d38cda05a8a53b5730de66af0d25c9c815e6c20bd65e7a5e",
+    "src/components/TabScreen.tsx": "b180390d1f34fe4a3f962072ffff382f5ebc0d780a7cd668264d2e896a3a9b4a",
+    "src/lib/tab-bar.ts": "31d5ea1910b369187d6ff089b361b29ac355b7b2cfbeae849394252968beed90",
+    "src/lib/tab-icons.ts": "6fa1aa729d485bbcee5cfd8ff5cd07f87a796c73199b4861188e4a706797cba3",
+    "src/lib/tabs.ts": "814be41fa86031aacab8d02d6007036f279a9cacdda22eb83d305c58e9f8cd82",
+    "src/components/ui/bottom-nav.tsx": "17f2be807ba5f2c38a5d6f24a9d43dc56c62474e9566a45be8933cd702e37078",
+    "src/components/ui/weather-day-switcher.tsx": "cab6d3d5c62d2ad9e5e4b5b51e36b314b13c0dfda940c130a40d20bd0197e33f",
+    "src/components/ui/grain.tsx": "ffae0d371f9e1e695f479e6a652f3a8d4cd71565c4f3923fbfe0c06cf9fbffef",
+    "src/components/ui/drawer.tsx": "dc273a8b666d70cd31390b8c5093747061582a916de4c6970fd0bacaa08e4ba2",
+    "src/components/ui/tabs.tsx": "4198936032b5274ee5025fd73c316267518c51f7c2d3c97b99f72238628e26df"
+  }
+}
